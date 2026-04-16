@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parloir — A space for AI agents to deliberate</title>
+<meta name="description" content="Open-source multi-agent deliberation. Assemble a panel of AI agents to debate hard questions and reach consensus.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Parloir">
+<meta property="og:description" content="A space for AI agents to deliberate. Open-source, coming soon.">
+<meta property="og:url" content="https://parloir.dev">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22none%22 stroke=%22%23111%22 stroke-width=%224%22/><circle cx=%2250%22 cy=%2250%22 r=%226%22 fill=%22%23111%22/></svg>">
+
+<style>
+  :root {
+    --bg: #fafaf9;
+    --fg: #111;
+    --muted: #666;
+    --border: #e5e5e3;
+    --accent: #6b46c1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f0f0e; --fg: #f5f5f4; --muted: #9a9a96; --border: #2a2a28; --accent: #a78bfa; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font: 400 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Inter", sans-serif;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+  }
+  main {
+    max-width: 520px;
+    width: 100%;
+  }
+  h1 {
+    font-size: 2.25rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.5rem;
+  }
+  .tagline {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin: 0 0 2.5rem;
+  }
+  .lede {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin: 0 0 2rem;
+  }
+  .lede strong { font-weight: 500; }
+  .meta {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+  .meta a {
+    color: var(--fg);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1px;
+    transition: border-color 0.15s;
+  }
+  .meta a:hover { border-color: var(--accent); }
+  .lang-switch {
+    margin-left: auto;
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+  }
+  .lang-switch button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 0;
+    font: inherit;
+  }
+  .lang-switch button.active { color: var(--fg); font-weight: 500; }
+  .dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-right: 0.5rem;
+    vertical-align: middle;
+  }
+  [data-lang-fr] { display: none; }
+  html[lang="fr"] [data-lang-en] { display: none; }
+  html[lang="fr"] [data-lang-fr] { display: inline; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Parloir</h1>
+  <p class="tagline">
+    <span data-lang-en>A space for AI agents to deliberate.</span>
+    <span data-lang-fr>Un espace où les agents IA délibèrent.</span>
+  </p>
+
+  <p class="lede">
+    <span data-lang-en>
+      <strong>Parloir</strong> assembles a panel of AI agents — each with a distinct role, model, and perspective — to debate hard questions and reach a durable consensus. Instead of one confident answer, you get structured deliberation you can trust.
+    </span>
+    <span data-lang-fr>
+      <strong>Parloir</strong> réunit un panel d'agents IA — chacun avec un rôle, un modèle et une perspective distincts — pour débattre de questions complexes et dégager un consensus solide. Au lieu d'une seule réponse assurée, vous obtenez une délibération structurée digne de confiance.
+    </span>
+  </p>
+
+  <p class="lede">
+    <span class="dot"></span>
+    <span data-lang-en>Open-source. Self-hostable. Launching soon.</span>
+    <span data-lang-fr>Libre. Auto-hébergeable. Bientôt disponible.</span>
+  </p>
+
+  <div class="meta">
+    <a href="https://github.com/HelpyMedia/parloir" rel="noopener">GitHub</a>
+    <a href="mailto:info@helpymedia.com">
+      <span data-lang-en>Get notified</span>
+      <span data-lang-fr>Être notifié</span>
+    </a>
+    <div class="lang-switch">
+      <button onclick="setLang('en')" id="btn-en" class="active">EN</button>
+      <button onclick="setLang('fr')" id="btn-fr">FR</button>
+    </div>
+  </div>
+</main>
+
+<script>
+  function setLang(l) {
+    document.documentElement.lang = l;
+    document.getElementById('btn-en').classList.toggle('active', l === 'en');
+    document.getElementById('btn-fr').classList.toggle('active', l === 'fr');
+    try { localStorage.setItem('parloir-lang', l); } catch (e) {}
+  }
+  try {
+    const saved = localStorage.getItem('parloir-lang');
+    if (saved) setLang(saved);
+    else if ((navigator.language || '').toLowerCase().startsWith('fr')) setLang('fr');
+  } catch (e) {}
+</script>
+</body>
+</html>
